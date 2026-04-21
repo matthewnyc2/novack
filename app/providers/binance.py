@@ -59,7 +59,9 @@ class BinanceProvider(ProviderBase):
     def _base_url(self) -> str:
         return self.config.binance_base_url.rstrip("/")
 
-    def _error(self, error: str, detail: str, status_code: int = 400) -> BinanceProviderError:
+    def _error(
+        self, error: str, detail: str, status_code: int = 400
+    ) -> BinanceProviderError:
         return BinanceProviderError(
             ProviderErrorResponse(
                 provider=self.provider_name,
@@ -129,7 +131,9 @@ class BinanceProvider(ProviderBase):
 
     @staticmethod
     def _to_ticker(ticker: dict[str, Any]) -> Ticker:
-        updated_at_ms = ticker.get("closeTime") or ticker.get("openTime") or ticker.get("eventTime")
+        updated_at_ms = (
+            ticker.get("closeTime") or ticker.get("openTime") or ticker.get("eventTime")
+        )
         if isinstance(updated_at_ms, (int, float)):
             updated_at = datetime.fromtimestamp(updated_at_ms / 1000, tz=timezone.utc)
         else:
@@ -178,7 +182,11 @@ class BinanceProvider(ProviderBase):
 
     async def get_tickers(self, symbols: list[str] | None = None) -> list[Ticker]:
         lookup = await self._symbol_lookup()
-        requested = list(lookup) if symbols is None else [self._normalize_symbol(symbol) for symbol in symbols]
+        requested = (
+            list(lookup)
+            if symbols is None
+            else [self._normalize_symbol(symbol) for symbol in symbols]
+        )
         missing = [symbol for symbol in requested if symbol not in lookup]
         if missing:
             raise self._error(
@@ -211,10 +219,14 @@ class BinanceProvider(ProviderBase):
         payload = await self.get_json(
             "GET",
             f"{self._base_url()}/api/v3/ticker/24hr",
-            params={"symbols": json.dumps(requested)},
+            params={"symbols": ",".join(requested)},
         )
         if not isinstance(payload, list):
-            raise self._error("provider_response_error", "Binance ticker response was not a list.", 502)
+            raise self._error(
+                "provider_response_error",
+                "Binance ticker response was not a list.",
+                502,
+            )
         result = [self._to_ticker(item) for item in payload]
         await self._cache.set(cache_key, result, ttl_seconds=10)
         return result
@@ -268,12 +280,20 @@ class BinanceProvider(ProviderBase):
         if end_time is not None:
             params["endTime"] = end_time
 
-        payload = await self.get_json("GET", f"{self._base_url()}/api/v3/klines", params=params)
+        payload = await self.get_json(
+            "GET", f"{self._base_url()}/api/v3/klines", params=params
+        )
         if not isinstance(payload, list):
-            raise self._error("provider_response_error", "Binance candle response was not a list.", 502)
+            raise self._error(
+                "provider_response_error",
+                "Binance candle response was not a list.",
+                502,
+            )
 
-        candles = [self._to_candle(normalized_symbol, normalized_interval, row) for row in payload]
+        candles = [
+            self._to_candle(normalized_symbol, normalized_interval, row)
+            for row in payload
+        ]
         candles.sort(key=lambda candle: candle.open_time)
         await self._cache.set(cache_key, candles, ttl_seconds=5)
         return candles
-
