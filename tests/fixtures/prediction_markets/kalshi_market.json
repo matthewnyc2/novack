@@ -1,0 +1,15 @@
+{
+  "ticker": "KXBTC-26APR-70000",
+  "event_ticker": "KXBTC",
+  "title": "Bitcoin closes above $70,000 on Friday",
+  "subtitle": "BTC settlement market",
+  "yes_sub_title": "Bitcoin closes above $70,000",
+  "no_sub_title": "Bitcoin closes at or below $70,000",
+  "status": "open",
+  "close_time": "2026-04-24T23:59:00Z",
+  "yes_bid_dollars": "0.41",
+  "yes_ask_dollars": "0.45",
+  "volume_fp": "16100.00",
+  "volume_24h_fp": "4200.00",
+  "liquidity_dollars": "9500.00"
+}

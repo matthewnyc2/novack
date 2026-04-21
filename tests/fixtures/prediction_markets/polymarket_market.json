@@ -1,0 +1,13 @@
+{
+  "id": "pm-abc123",
+  "question": "Will Bitcoin be above $70,000 on Friday?",
+  "slug": "bitcoin-above-70000-friday",
+  "description": "A binary market about Bitcoin finishing above the threshold.",
+  "active": true,
+  "closed": false,
+  "endDate": "2026-04-24T23:59:00Z",
+  "liquidity": "12500",
+  "volume": "8400",
+  "clobTokenIds": "[\"token-yes-123\", \"token-no-456\"]",
+  "outcomePrices": "[\"0.44\", \"0.56\"]"
+}
