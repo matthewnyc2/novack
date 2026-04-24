@@ -21,6 +21,7 @@ import {
 import { IndicatorChart } from './components/IndicatorChart.jsx';
 import { MarketStats } from './components/MarketStats.jsx';
 import { OpportunityPanel } from './components/OpportunityPanel.jsx';
+import { PatternStudio } from './components/PatternStudio.jsx';
 import { TradingViewReference } from './components/TradingViewReference.jsx';
 import { getCandles, getOpportunities, getSymbols, getTickers } from './api/marketData.js';
 import { useFollowedSymbols } from './hooks/useFollowedSymbols.js';
@@ -525,6 +526,10 @@ function App() {
             isLoading={opportunitiesQuery.isLoading}
             error={opportunitiesQuery.error}
           />
+        </section>
+
+        <section className="panel">
+          <PatternStudio symbol={selectedSymbol} interval={preferences.interval} />
         </section>
 
         <section className="panel">

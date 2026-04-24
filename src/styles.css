@@ -972,3 +972,57 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+.patternStudio {
+  display: grid;
+  gap: 12px;
+}
+
+.patternGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.patternGrid label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted, #94a3b8);
+  font-size: 12px;
+}
+
+.patternGrid input,
+.patternGrid select {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  padding: 8px 10px;
+}
+
+.patternActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.patternActions button {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(125, 245, 188, 0.14);
+  color: #dfffee;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.patternActions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.patternResult {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 9px 10px;
+}

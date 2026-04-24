@@ -12,3 +12,15 @@ from .contracts import (
     SymbolInfo,
     Ticker,
 )
+from .patterns import (
+    BacktestRequest,
+    BacktestResult,
+    BacktestTrade,
+    Pattern,
+    PatternCondition,
+    PatternCreate,
+    PatternForecast,
+    PatternMatch,
+    PatternMatchResponse,
+    PatternUpdate,
+)
