@@ -1,0 +1,12 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: frontend-theme
+FILES:
+  - src/api/marketData.js
+  - src/styles.css
+  - src/main.jsx
+LAST_UPDATE: 2026-04-24 06:31 local
+DEPENDENCIES:
+  - none
+NOTES:
+  Restyled existing React app with a darker neutral theme and brighter cyan, magenta, lime, and amber accents. Added explicit tab aria-labels during browser verification. Fixed Prediction Markets tab to consume /prediction-markets rows and unwrap markets/opportunities payloads. App-browser provider filter pass and npm run build passed.

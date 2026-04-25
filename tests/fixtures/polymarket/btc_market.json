@@ -1,0 +1,13 @@
+{
+  "id": "market-1",
+  "question": "Will Bitcoin hit $100,000 by end of month?",
+  "slug": "bitcoin-100k-end-of-month",
+  "description": "BTC prediction market",
+  "outcomePrices": "[0.42, 0.58]",
+  "spread": "0.04",
+  "volume24hr": "12345.67",
+  "liquidity": "45678.90",
+  "endDate": "2026-05-01T00:00:00Z",
+  "active": true,
+  "closed": false
+}

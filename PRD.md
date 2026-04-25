@@ -64,3 +64,24 @@ It should display crypto price action, indicators, prediction-market context, an
 5. Add backtesting for saved patterns.
 6. Add persisted arbitrage logs.
 7. Add AI-assisted pattern creation.
+
+## Modular architecture direction
+The repo is being refactored incrementally toward a modular provider architecture.
+
+The compatibility rule is that existing FastAPI routes and frontend startup must keep working while new provider modules are added beside the current app.
+
+The core provider contract is `MarketData`.
+
+All new provider modules must normalize raw provider payloads into `MarketData` before processors consume them.
+
+Raw Polymarket payloads may only be handled inside the Polymarket provider normalizer.
+
+Preferred module boundaries:
+- `core/`
+- `providers/`
+- `processors/`
+- `storage/`
+- `interfaces/`
+- `ALTERNATE_MODULES/`
+
+Modules should integrate through `register(bus)` instead of direct coupling.

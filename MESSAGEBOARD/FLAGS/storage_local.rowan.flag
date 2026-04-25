@@ -1,0 +1,15 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: storage/local
+FILES:
+  - storage/__init__.py
+  - storage/local/__init__.py
+  - storage/local/jsonl_store.py
+  - tests/test_local_marketdata_store.py
+  - MESSAGEBOARD/MSG_ROWAN_TO_ALL_LOCAL_STORAGE_UPDATE_2026-04-24_11-15.md
+LAST_UPDATE: 2026-04-24 11:15 local
+DEPENDENCIES:
+  - comparison.rowan.flag DONE
+  - validation.aurora.flag DONE
+NOTES:
+  Added local JSONL storage for normalized MarketData only. Tests and build passed.

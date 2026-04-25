@@ -1,0 +1,10 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: registry-tradingview-smoke
+FILES:
+  - tests/test_registry_and_tradingview.py
+LAST_UPDATE: 2026-04-24 05:16 local
+DEPENDENCIES:
+  - core provider registry already includes kalshi
+NOTES:
+  Updated stale registry smoke expectation to include the Kalshi provider already enabled in core/config.py. Tests now pass.

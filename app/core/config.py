@@ -8,6 +8,7 @@ DEFAULT_BINANCE_BASE_URL = "https://api.binance.com"
 DEFAULT_POLYMARKET_GAMMA_BASE_URL = "https://gamma-api.polymarket.com"
 DEFAULT_KALSHI_BASE_URL = "https://api.elections.kalshi.com"
 DEFAULT_PROVIDER_TIMEOUT_SECONDS = 10.0
+DEFAULT_PATTERN_DB_PATH = "data/novack.sqlite3"
 DEFAULT_CORS_ALLOW_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -40,6 +41,9 @@ class AppConfig:
         default_factory=lambda: float(
             os.getenv("PROVIDER_TIMEOUT_SECONDS", str(DEFAULT_PROVIDER_TIMEOUT_SECONDS))
         )
+    )
+    pattern_db_path: str = field(
+        default_factory=lambda: os.getenv("PATTERN_DB_PATH", DEFAULT_PATTERN_DB_PATH)
     )
     cors_allow_origins: list[str] = field(
         default_factory=lambda: _split_csv(

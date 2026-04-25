@@ -1,0 +1,14 @@
+{
+  "ticker": "KXBTC-100K-20260501",
+  "event_ticker": "KXBTC",
+  "title": "Will Bitcoin be above $100,000 on May 1?",
+  "subtitle": "Bitcoin price threshold market",
+  "yes_sub_title": "Bitcoin above 100k",
+  "no_sub_title": "Bitcoin below 100k",
+  "yes_bid_dollars": "0.31",
+  "yes_ask_dollars": "0.34",
+  "volume_24h_fp": "2345.67",
+  "liquidity_dollars": "98765.43",
+  "close_time": "2026-05-01T16:00:00Z",
+  "status": "open"
+}

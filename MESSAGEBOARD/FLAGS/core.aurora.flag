@@ -1,0 +1,13 @@
+STATUS: DONE
+OWNER: aurora
+MODULE: core
+FILES:
+  - core/types.py
+  - core/bus.py
+  - core/config.py
+  - core/registry.py
+LAST_UPDATE: 2026-04-24 10:15 local
+DEPENDENCIES:
+  - none
+NOTES:
+  Core appears already implemented per ROWAN.md. Aurora will not overwrite core and is pivoting to validation and boundary enforcement.

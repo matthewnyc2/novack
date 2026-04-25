@@ -68,8 +68,12 @@ def match_pattern(pattern: Pattern, symbol: str, interval: str, candles: list[Ca
         matched_count = 0
         max_lookback = max(condition.lookback for condition in pattern.conditions)
         for condition in pattern.conditions:
-            value = _candle_value(candle, condition.indicator)
-            previous = _candle_value(candles[index - 1], condition.indicator) if index > 0 else None
+            condition_index = index - condition.lookback + 1
+            if condition_index < 0:
+                continue
+            condition_candle = candles[condition_index]
+            value = _candle_value(condition_candle, condition.indicator)
+            previous = _candle_value(candles[condition_index - 1], condition.indicator) if condition_index > 0 else None
             if value is not None and _compare(value, previous, condition):
                 matched_weight += condition.weight
                 matched_count += 1

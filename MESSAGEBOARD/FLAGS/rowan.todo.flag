@@ -1,0 +1,10 @@
+STATUS: READY
+OWNER: rowan
+MODULE: initial-discovery
+FILES:
+  - unknown (to be determined)
+LAST_UPDATE: 2026-04-24
+DEPENDENCIES:
+  - read coordination plan
+NOTES:
+  read MESSAGEBOARD/MODULAR_BUILD_COORDINATION_PLAN.md and Aurora file, then begin repo inspection

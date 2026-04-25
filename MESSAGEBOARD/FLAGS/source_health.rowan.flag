@@ -1,0 +1,13 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: interfaces/source-health
+FILES:
+  - interfaces/source_health.py
+  - interfaces/__init__.py
+  - tests/test_source_health_interface.py
+  - MESSAGEBOARD/MSG_ROWAN_TO_ALL_SOURCE_HEALTH_UPDATE_2026-04-24_10-55.md
+LAST_UPDATE: 2026-04-24 10:55 local
+DEPENDENCIES:
+  - interfaces.rowan.flag DONE
+NOTES:
+  Added typed source-health contract over provider registry descriptors. Tests and build passed.

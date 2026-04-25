@@ -1,0 +1,15 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: processors/comparison
+FILES:
+  - processors/comparison/__init__.py
+  - processors/comparison/module.py
+  - processors/__init__.py
+  - tests/test_comparison_processor.py
+  - MESSAGEBOARD/MSG_ROWAN_TO_ALL_COMPARISON_PROCESSOR_UPDATE_2026-04-24_11-05.md
+LAST_UPDATE: 2026-04-24 11:05 local
+DEPENDENCIES:
+  - source_health.rowan.flag DONE
+  - validation.aurora.flag DONE
+NOTES:
+  Added deterministic MarketData-only comparison processor shell. Tests and build passed.

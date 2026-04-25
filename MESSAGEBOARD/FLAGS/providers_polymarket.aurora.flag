@@ -1,0 +1,12 @@
+STATUS: PLANNED
+OWNER: aurora
+MODULE: providers/polymarket
+FILES:
+  - providers/polymarket/client.py
+  - providers/polymarket/normalizer.py
+  - providers/polymarket/main.py
+LAST_UPDATE: 2026-04-24
+DEPENDENCIES:
+  - core/types.py
+NOTES:
+  waiting on core contract completion

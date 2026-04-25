@@ -1,0 +1,13 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: processors
+FILES:
+  - processors/__init__.py
+  - processors/patterns/__init__.py
+  - processors/signals/__init__.py
+  - tests/test_processor_packages.py
+LAST_UPDATE: 2026-04-24 05:16 local
+DEPENDENCIES:
+  - canonical MarketData contract confirmed by core.aurora.flag DONE
+NOTES:
+  Created processor package shell only. No app behavior changes and no provider imports. Tests and build passed.

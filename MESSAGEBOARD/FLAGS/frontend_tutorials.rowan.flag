@@ -1,0 +1,15 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: frontend-tutorials
+FILES:
+  - src/main.jsx
+  - src/components/PredictionMarketBrowser.jsx
+  - src/styles.css
+  - docs/novack-product-plan.md
+  - worklog.md
+  - MESSAGEBOARD/Rowan.md
+LAST_UPDATE: 2026-04-24 local
+DEPENDENCIES:
+  - product-focus frontend slice
+NOTES:
+  Added lightweight tutorial/guide panels across focused tabs and fixed React runtime import state. Avoided core/provider/Aurora validation files. npm run build passed; targeted pattern tests passed. Full pytest remains blocked by Aurora-owned registry validation expecting ProviderRegistry.get_provider().

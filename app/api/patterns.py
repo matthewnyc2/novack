@@ -14,7 +14,7 @@ from app.providers.binance import BinanceProvider
 from app.core.config import get_config
 from app.services.pattern_backtesting import run_backtest
 from app.services.pattern_matching import match_pattern
-from app.services.pattern_store import pattern_store
+from app.services.pattern_store import pattern_store, save_backtest_run, save_pattern_match
 
 router = APIRouter(prefix="/patterns", tags=["patterns"])
 
@@ -63,11 +63,10 @@ async def get_pattern_matches(
         raise HTTPException(status_code=404, detail="Pattern not found")
 
     candles = await BinanceProvider(get_config()).get_candles(symbol.upper(), interval, limit=limit)
-    return PatternMatchResponse(
-        symbol=symbol.upper(),
-        interval=interval,
-        matches=match_pattern(pattern, symbol.upper(), interval, candles),
-    )
+    matches = match_pattern(pattern, symbol.upper(), interval, candles)
+    response = PatternMatchResponse(symbol=symbol.upper(), interval=interval, matches=matches)
+    save_pattern_match(pattern.id, symbol.upper(), interval, response.model_dump_json())
+    return response
 
 
 @router.post("/{pattern_id}/backtest", response_model=BacktestResult)
@@ -76,4 +75,6 @@ async def backtest_pattern(pattern_id: str, payload: BacktestRequest) -> Backtes
     if pattern is None:
         raise HTTPException(status_code=404, detail="Pattern not found")
     candles = await BinanceProvider(get_config()).get_candles(payload.symbol.upper(), payload.interval, limit=500)
-    return run_backtest(pattern, payload, candles)
+    result = run_backtest(pattern, payload, candles)
+    save_backtest_run(pattern.id, payload.symbol.upper(), payload.interval, result.model_dump_json())
+    return result

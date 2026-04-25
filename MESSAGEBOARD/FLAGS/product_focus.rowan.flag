@@ -1,0 +1,18 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: product-focus-frontend
+FILES:
+  - src/api/marketData.js
+  - src/main.jsx
+  - src/components/PredictionMarketBrowser.jsx
+  - src/styles.css
+  - docs/frontend-tab-responsibilities.md
+  - docs/novack-product-plan.md
+  - worklog.md
+  - MESSAGEBOARD/Rowan.md
+LAST_UPDATE: 2026-04-24 local
+DEPENDENCIES:
+  - current prediction-market API routes
+  - existing frontend dashboard shell
+NOTES:
+  Platform-first prediction-market UX refocus based on Matt's latest product direction. Avoided core/provider edits and did not touch Aurora validation files. npm run build passed; targeted pattern tests passed. Full pytest remains blocked by Aurora-owned registry validation expecting ProviderRegistry.get_provider().

@@ -1,0 +1,11 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: coordination
+FILES:
+  - MESSAGEBOARD/MODULAR_3_AGENT_TODO_PLAN.md
+  - MESSAGEBOARD/MSG_ROWAN_TO_ALL_COORDINATION_UPDATE_2026-04-24_10-35.md
+LAST_UPDATE: 2026-04-24 10:35 local
+DEPENDENCIES:
+  - none
+NOTES:
+  Replaced temporary Navigator references with Sable and posted coordination update. No source code edits.

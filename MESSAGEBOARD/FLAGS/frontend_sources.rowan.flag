@@ -1,0 +1,14 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: frontend-provider-source-clarity
+FILES:
+  - src/main.jsx
+  - src/styles.css
+  - docs/novack-product-plan.md
+  - worklog.md
+  - MESSAGEBOARD/Rowan.md
+LAST_UPDATE: 2026-04-24 local
+DEPENDENCIES:
+  - current prediction-market API routes
+NOTES:
+  Added route-level provider counts, FreeCryptoAPI placeholder, unified prediction API placeholder, and historical odds store source card. Avoided Aurora-owned validation/core/provider files. npm run build passed.

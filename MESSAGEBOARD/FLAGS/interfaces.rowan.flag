@@ -1,0 +1,13 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: interfaces
+FILES:
+  - interfaces/__init__.py
+  - interfaces/compat.py
+  - tests/test_app_model_marketdata_compat.py
+  - MESSAGEBOARD/MSG_ROWAN_TO_ALL_INTERFACES_COMPAT_UPDATE_2026-04-24_10-45.md
+LAST_UPDATE: 2026-04-24 10:45 local
+DEPENDENCIES:
+  - core.aurora.flag DONE
+NOTES:
+  Added compatibility adapter from existing app models to core MarketData. Tests and build passed.

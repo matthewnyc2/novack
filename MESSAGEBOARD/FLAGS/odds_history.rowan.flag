@@ -1,0 +1,15 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: processors/odds-history
+FILES:
+  - processors/odds_history/__init__.py
+  - processors/odds_history/module.py
+  - processors/__init__.py
+  - tests/test_odds_history_processor.py
+  - MESSAGEBOARD/MSG_ROWAN_TO_ALL_ODDS_HISTORY_UPDATE_2026-04-24_11-25.md
+LAST_UPDATE: 2026-04-24 11:25 local
+DEPENDENCIES:
+  - storage_local.rowan.flag DONE
+  - validation.aurora.flag DONE
+NOTES:
+  Added MarketData-only odds snapshot processor for future historical odds workflows. Tests and build passed.

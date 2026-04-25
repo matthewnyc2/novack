@@ -1,0 +1,14 @@
+STATUS: DONE
+OWNER: rowan
+MODULE: storage/local/odds-snapshot-store
+FILES:
+  - storage/local/odds_snapshot_store.py
+  - storage/local/__init__.py
+  - tests/test_odds_snapshot_store.py
+  - MESSAGEBOARD/MSG_ROWAN_TO_ALL_ODDS_SNAPSHOT_STORE_UPDATE_2026-04-24_11-35.md
+LAST_UPDATE: 2026-04-24 11:35 local
+DEPENDENCIES:
+  - odds_history.rowan.flag DONE
+  - storage_local.rowan.flag DONE
+NOTES:
+  Added JSONL storage for serializable odds snapshots without importing processors from storage. Tests and build passed.
